@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard | BloodConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🩸 BloodConnect</div>
+    <nav>
+        <a href="hospital-dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+</header>
+
+<section class="dashboard-section">
+
+    <div class="dashboard-welcome">
+        <div>
+            <span class="section-label">HOSPITAL MANAGEMENT</span>
+            <h1>Welcome, <span id="hospitalName">Hospital Staff</span> 🏥</h1>
+            <p>Manage blood requests and coordinate life-saving donations.</p>
+        </div>
+        <div class="dashboard-icon">🏥</div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3 id="totalRequests">0</h3>
+            <p>Total Requests</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚨</div>
+            <h3 id="emergencyRequests">0</h3>
+            <p>Emergency Requests</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🩸</div>
+            <h3 id="availableDonors">0</h3>
+            <p>Available Donors</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✅</div>
+            <h3 id="completedDonations">0</h3>
+            <p>Completed Donations</p>
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+        <h2>Incoming Blood Requests</h2>
+        <p>Review recipient requests and coordinate with suitable donors.</p>
+
+        <div id="requestsList">
+            Loading blood requests...
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <div class="logo">🩸 BloodConnect</div>
+    <p>Connecting Hearts. Saving Lives.</p>
+    <p>© 2026 BloodConnect. Every Drop Counts ❤️</p>
+</footer>
+
+<script src="js/hospital-dashboard.js"></script>
+
+</body>
+</html>

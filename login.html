@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BloodConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🩸 BloodConnect</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html" class="register-btn">Register</a>
+    </nav>
+</header>
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🩸</div>
+
+        <span class="section-label">WELCOME BACK</span>
+
+        <h2>Login to Your Account</h2>
+
+        <p class="auth-description">
+            Welcome back! Sign in to continue making a difference.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email address" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="main-btn auth-btn">
+                Login to BloodConnect →
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="logo">🩸 BloodConnect</div>
+    <p>Connecting Hearts. Saving Lives.</p>
+    <p>© 2026 BloodConnect. Every Drop Counts ❤️</p>
+</footer>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
