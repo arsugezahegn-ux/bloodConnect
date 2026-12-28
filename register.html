@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c62828;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #c62828;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BloodConnect</h1>
+    <h3>Create Your Account</h3>
+
+    <form id="registerForm">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <select id="role" required>
+            <option value="">Select Account Type</option>
+            <option value="DONOR">Donor</option>
+            <option value="RECIPIENT">Recipient</option>
+        </select>
+
+        <div id="donorFields" style="display:none;">
+            <select id="bloodGroup">
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <input type="number" id="age" placeholder="Age" min="18" max="65">
+
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option>Female</option>
+                <option>Male</option>
+            </select>
+        </div>
+
+        <input type="text" id="address" placeholder="Address" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    const role = document.getElementById("role");
+    const donorFields = document.getElementById("donorFields");
+
+    role.addEventListener("change", function () {
+        donorFields.style.display = this.value === "DONOR" ? "block" : "none";
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const selectedRole = role.value;
+
+        const data = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            phone: document.getElementById("phone").value,
+            role: selectedRole,
+            address: document.getElementById("address").value
+        };
+
+        if (selectedRole === "DONOR") {
+            data.bloodGroup = document.getElementById("bloodGroup").value;
+            data.age = document.getElementById("age").value;
+            data.gender = document.getElementById("gender").value;
+        }
+
+        try {
+            const response = await fetch("http://localhost:8080/blood-donation-system/register", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById("message").textContent =
+                result.message || result.error || "Registration completed.";
+
+        } catch (error) {
+            document.getElementById("message").textContent =
+                "Could not connect to the server.";
+        }
+    });
+</script>
+
+</body>
+</html>
